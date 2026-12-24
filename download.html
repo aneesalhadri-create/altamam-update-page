@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101820"><title>تحديث التمام اليومي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#243746,#0b1118 62%);color:#f4f7fa;font-family:Tahoma,Arial,sans-serif;display:grid;place-items:center;padding:22px}.card{width:min(100%,460px);background:#17232e;border:1px solid #344654;border-radius:22px;padding:26px;box-shadow:0 18px 55px #0008;text-align:center}.logo{width:82px;height:82px;object-fit:contain;border-radius:20px;margin:0 auto 14px}h1{font-size:23px;margin:8px 0}p{line-height:1.8;color:#c4d0d9}.version{font-weight:bold;color:#8ed7c4;margin:14px 0}.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px 12px;margin:12px 0;font-size:16px;font-weight:bold;text-decoration:none;cursor:pointer}.primary{background:#16a085;color:white}.secondary{background:#263947;color:#fff;border:1px solid #496070}.hint{font-size:13px;text-align:right;background:#101a22;padding:13px;border-radius:12px;margin-top:18px}.status{min-height:28px;color:#f3d58b;font-size:14px}.small{font-size:12px;color:#91a2af}
+</style></head>
+<body><main class="card">
+<img class="logo" src="app-icon.png" alt="أيقونة التمام اليومي" onerror="this.style.display='none'">
+<h1>تحديث تطبيق التمام اليومي</h1><div id="version" class="version">جارٍ التحقق من آخر إصدار…</div>
+<p>اضغط لتنزيل ملف التحديث الرسمي (APK) إلى هاتفك.</p>
+<a id="download" class="btn primary" href="#" hidden>⬇️ تنزيل التحديث</a>
+<a id="openAgain" class="btn secondary" href="#" hidden>📦 محاولة فتح ملف التحديث</a>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="hint"><b>بعد اكتمال التنزيل:</b><br>1. افتح إشعار اكتمال التنزيل، أو افتح مجلد <b>Downloads</b>.<br>2. اضغط ملف APK الذي تم تنزيله.<br>3. وافق على التثبيت إذا طلب أندرويد ذلك.</div>
+<p class="small">إذا لم يبدأ التثبيت، افتح الملف يدوياً من مدير الملفات. قد يطلب أندرويد السماح بالتثبيت من هذا المتصفح.</p>
+</main>
+<script>
+const BASE='https://hgbtjdshxvhpsclsjilk.supabase.co/storage/v1/object/public/app-updates/';
+(async()=>{const status=document.getElementById('status');try{const r=await fetch(BASE+'latest.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('تعذر قراءة بيانات الإصدار (HTTP '+r.status+')');const info=await r.json();const name=String(info.apk||'app-release.apk').trim();if(!/^([A-Za-z0-9._-]+)\.apk$/i.test(name)||name.includes('..'))throw Error('اسم ملف APK غير صالح في latest.json');const url=BASE+encodeURIComponent(name);document.getElementById('version').textContent='الإصدار المتاح: '+String(info.version||'غير محدد');const d=document.getElementById('download'),o=document.getElementById('openAgain');d.href=url;d.download=name;d.hidden=false;o.href=url;o.hidden=false;d.addEventListener('click',()=>{status.textContent='بدأ طلب تنزيل APK. انتظر حتى يكتمل التنزيل قبل فتح الملف.'});o.addEventListener('click',()=>{status.textContent='تم إرسال رابط APK مرة أخرى إلى المتصفح. إذا بدأ تنزيل جديد، افتح النسخة المكتملة من مجلد Downloads.'});}catch(e){status.textContent='تعذر تجهيز التحديث: '+e.message;document.getElementById('version').textContent='تعذر تحميل بيانات التحديث';}})();
+</script></body></html>
